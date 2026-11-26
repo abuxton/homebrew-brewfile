@@ -9,23 +9,21 @@ tap "coder/coder"
 tap "derailed/k9s", trusted: true
 tap "glnreddy421/klew"
 tap "golangci/tap"
-tap "hashicorp/internal", "git@github.com:hashicorp/homebrew-internal.git"
-tap "hashicorp/security", "git@github.com:hashicorp/homebrew-security.git"
+tap "hashicorp/internal", "git@github.com:hashicorp/homebrew-internal.git", trusted: { formulae: ["hcqr"] }
+tap "hashicorp/security", "git@github.com:hashicorp/homebrew-security.git", trusted: { formulae: ["doormat-cli"] }
 tap "hashicorp/tap"
 tap "hashimiche/tap"
-tap "homebrew/core"
 tap "instruqt/tap"
 tap "jameswoolfenden/tap", trusted: { formulae: ["pike"] }
 tap "jesseduffield/lazydocker"
 tap "jsoconno/terraflow"
 tap "liamg/tfsec"
-tap "minio/stable"
+tap "minio/stable", trusted: { formulae: ["mc"] }
 tap "nikaro/tap", trusted: true
 tap "romkatv/powerlevel10k", trusted: true
 tap "scouzi1966/afm", trusted: true
 tap "shihanng/tfvar"
 tap "shipyard-run/repo"
-tap "skanehira/docui", trusted: true
 tap "snyk/tap"
 tap "steipete/tap"
 tap "straubt1/tap"
@@ -49,8 +47,6 @@ brew "ansible"
 brew "ansible-lint"
 # Apple Intelligence from the command-line, with OpenAi-compatible API server
 brew "apfel"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.13", link: false
 # Simple system information tool written in Python
 brew "archey4"
 # Record and share terminal sessions
@@ -71,8 +67,6 @@ brew "aws-shell"
 brew "awscli"
 # Bring your existing Azure resources under the management of Terraform
 brew "aztfexport"
-# Microsoft Azure CLI 2.0
-brew "azure-cli"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
 # Programmable completion for Bash 3.2
@@ -101,6 +95,10 @@ brew "bork"
 brew "brew-gem"
 # Freely available high-quality data compressor
 brew "bzip2"
+# Portable Foreign Function Interface library
+brew "libffi"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
 # Cloud Development Kit for Terraform
 brew "cdktf"
 # Tool to obtain certs from Let's Encrypt and autoenable HTTPS
@@ -239,8 +237,6 @@ brew "jc"
 brew "jira-cli"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
-# Convert JSON to HCL, and vice versa
-brew "json2hcl"
 # JSON to TSV converter
 brew "json2tsv"
 # Little helper to run CNCF's k3s in Docker
@@ -257,8 +253,6 @@ brew "lazygit"
 brew "leiningen"
 # Pager program similar to more
 brew "less"
-# Portable Foreign Function Interface library
-brew "libffi"
 # Conversion library
 brew "libiconv"
 # General purpose TCP-IP emulator
@@ -283,8 +277,6 @@ brew "luajit"
 brew "mad"
 # Utility for directing compilation
 brew "make"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
 # CLI for Node.js style checker and lint tool for Markdown files
 brew "markdownlint-cli"
 # Mac App Store command-line interface
@@ -335,10 +327,10 @@ brew "pv"
 brew "pyenv"
 # Pyenv plugin to manage virtualenv
 brew "pyenv-virtualenv"
-# Tab completion for Python argparse
-brew "python-argcomplete"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.12"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.13", link: false
 # Generic machine emulator and virtualizer
 brew "qemu"
 # Install various Ruby versions and implementations
@@ -389,8 +381,6 @@ brew "terraform-docs"
 brew "terraformer"
 # Thin wrapper for Terraform e.g. for locking state
 brew "terragrunt"
-# Linter for Terraform files
-brew "tflint"
 # Programmatically correct mistyped console commands
 brew "thefuck"
 # Framework for scalable cross-language services development
@@ -447,8 +437,6 @@ brew "zshdb"
 brew "abuxton/tap/opensre", trusted: true
 # Unified package manager for AI coding agent skills
 brew "abuxton/tap/skillshub", trusted: true
-# Discover, summarize, and manage local Terraform state files
-brew "abuxton/tf-slate/tf-slate"
 # The AI coding agent built for the terminal.
 brew "anomalyco/tap/opencode", trusted: true
 # Software to interact with Atlassian Cloud from the terminal
@@ -461,10 +449,6 @@ brew "busy-tag/busytag/busytag-cli", trusted: true
 brew "coder/coder/coder", trusted: true
 # Fast linters runner for Go.
 brew "golangci/tap/golangci-lint", trusted: true
-# hcqr -- Generate QR codes featuring the HashiCorp logo
-brew "hashicorp/internal/hcqr", trusted: true
-# Doormat CLI -- Command Line Interface to the Doormat Service
-brew "hashicorp/security/doormat-cli", trusted: true
 brew "hashicorp/tap/tfctl", trusted: true
 # HAL - Hashicorp Academy Labs
 brew "hashimiche/tap/hal", trusted: true
@@ -476,10 +460,8 @@ brew "jesseduffield/lazydocker/lazydocker", trusted: true
 brew "jsoconno/terraflow/terraflow", trusted: true
 # Static analysis powered security scanner for your terraform code
 brew "liamg/tfsec/tfsec", trusted: true
-# MinIO Client for object storage and filesystems
-brew "minio/stable/mc", trusted: true
 # Apple Foundation Models + MLX local models — OpenAI-compatible API, WebUI, all Swift
-brew "scouzi1966/afm/afm"
+brew "scouzi1966/afm/afm", trusted: true
 # Terraform's variable definitions template generator.
 brew "shihanng/tfvar/tfvar", trusted: true
 brew "shipyard-run/repo/shipyard", trusted: true
@@ -517,6 +499,8 @@ cask "deckset"
 cask "discord"
 # Online diagram software
 cask "drawio"
+# Client for the Dropbox cloud storage service
+cask "dropbox"
 # Collaborative team software
 cask "figma"
 # Web browser
@@ -531,8 +515,10 @@ cask "git-credential-manager"
 cask "godot"
 # Client for the Google Drive storage service
 cask "google-drive"
-cask "hashicorp/tap/hashicorp-boundary-desktop"
-cask "hashicorp/tap/hashicorp-vagrant"
+# Desktop client for Boundary
+cask "hashicorp/tap/hashicorp-boundary-desktop", trusted: true
+# Development environment
+cask "hashicorp/tap/hashicorp-vagrant", trusted: true
 # System monitoring app
 cask "istat-menus"
 # Terminal emulator as alternative to Apple's Terminal app
@@ -590,22 +576,11 @@ cask "transmit"
 # Gives Vagrant VMware plugin access to various VMware functionalities
 cask "vagrant-vmware-utility"
 # AI chat app with Apple Intelligence, MLX, and llama.cpp backends
-cask "scouzi1966/afm/vesta-mac"
+cask "scouzi1966/afm/vesta-mac", trusted: true
 # Open-source code editor
 cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
-# Open-source version of the X.Org X Window System
-cask "xquartz"
-mas "Apple Configurator", id: 1037126344
-mas "GarageBand", id: 682658836
-mas "iMovie", id: 408981434
-mas "Keynote", id: 409183694
-mas "Numbers", id: 409203825
-mas "Pages", id: 409201541
-mas "WhatsApp", id: 310633997
-mas "Windows App", id: 1295203466
-mas "Xcode", id: 497799835
 vscode "1yib.rust-bundle"
 vscode "accuricsinc.terrascan-rego-editor"
 vscode "ahmadalli.vscode-nginx-conf"
@@ -617,6 +592,7 @@ vscode "bierner.markdown-preview-github-styles"
 vscode "brandontosch.hiera-eyaml"
 vscode "caponetto.vscode-diff-viewer"
 vscode "castwide.solargraph"
+vscode "chef-software.chef"
 vscode "compilenix.vscode-zonefile"
 vscode "cordsen.ssync-files"
 vscode "d4nyll.devops-extension-pack"
@@ -627,6 +603,7 @@ vscode "docker.docker"
 vscode "donjayamanne.githistory"
 vscode "dotjoshjohnson.xml"
 vscode "dustypomerleau.rust-syntax"
+vscode "eamodio.gitlens"
 vscode "editorconfig.editorconfig"
 vscode "emilast.logfilehighlighter"
 vscode "eriklynd.json-tools"
@@ -696,9 +673,7 @@ vscode "ms-vscode.remote-explorer"
 vscode "ms-vscode.remote-repositories"
 vscode "ms-vscode.remote-server"
 vscode "ms-vscode.vscode-chat-customizations-evaluations"
-vscode "naco-siren.gradle-language"
 vscode "njpwerner.autodocstring"
-vscode "owenfarrell.vscode-vault"
 vscode "p1c2u.docker-compose"
 vscode "pablodelucca.pixel-agents"
 vscode "pjmiravalle.terraform-advanced-syntax-highlighting"
@@ -717,8 +692,6 @@ vscode "sahmed.terraform-comments-beautifier"
 vscode "shakram02.bash-beautify"
 vscode "shopify.ruby-lsp"
 vscode "silvenon.mdx"
-vscode "softwaredotcom.music-time"
-vscode "softwaredotcom.swdc-100-days-of-code"
 vscode "softwaredotcom.swdc-vscode"
 vscode "streetsidesoftware.code-spell-checker"
 vscode "subratthakur.remark-preview"
@@ -740,7 +713,6 @@ go "golang.org/x/tools/gopls"
 go "github.com/nao1215/gup"
 go "github.com/gulyasm/jsonui"
 go "honnef.co/go/tools/cmd/staticcheck"
-go "github.com/hashicorp/terraform-provider-policyrenderer"
 go "github.com/straubt1/tfx"
 cargo "cargo-make"
 cargo "generate-readme"
