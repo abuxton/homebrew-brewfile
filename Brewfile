@@ -473,6 +473,8 @@ brew "straubt1/tap/tfx", trusted: true
 brew "thecasualcoder/stable/tf-summarize", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
+# Microsoft Azure CLI 2.0
+cask "azure-cli"
 # Tool to customise input devices and automate computer systems
 cask "bettertouchtool"
 # Utility to create and modify archives
@@ -513,6 +515,8 @@ cask "gcloud-cli"
 cask "git-credential-manager"
 # 2D and 3D game engine
 cask "godot"
+# Web browser
+cask "google-chrome"
 # Client for the Google Drive storage service
 cask "google-drive"
 # Desktop client for Boundary
