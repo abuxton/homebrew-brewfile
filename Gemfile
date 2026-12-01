@@ -1,5 +1,5 @@
 source "https://rubygems.org"
-ruby "3.3.7"
+ruby "3.3.13"
 
 # Command-line tools installed for the user's global Ruby environment.
 # ruby-lsp is managed separately by /Users/abuxton/homebrew-brewfile/.ruby-lsp/Gemfile.
