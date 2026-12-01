@@ -19,7 +19,7 @@ This repository contains:
 This first depends on `Brew Bundle` (https://docs.brew.sh/Manpage#bundle-subcommand), which allows you to define and install Homebrew packages from a `Brewfile`. Make sure you have Homebrew installed before running this command.
 
 ```bash
-cd /Users/abuxton/homebrew-brewfile
+cd ~/src/homebrew-brewfile
 brew bundle install
 ```
 
@@ -36,14 +36,14 @@ This installs all Homebrew package Types defined in the `Brewfile`, including:
 
 ### Step 2: Set up Ruby Environment
 
-This uses `rbenv` (installed via `brew bundle`) to install the correct Ruby version (3.3.7) and installs Bundler, which manages Ruby gem dependencies.
+This uses `rbenv` (installed via `brew bundle`) to install the correct Ruby version (3.3.13) and installs Bundler, which manages Ruby gem dependencies.
 
 ### Step 3: Install Ruby Gems
 
 ```bash
-cd /Users/abuxton/homebrew-brewfile
-rbenv install 3.3.7
-rbenv local 3.3.7
+cd ~/src/homebrew-brewfile
+rbenv install 3.3.13
+rbenv global 3.3.13   # these gems are global CLI tools (colorls, rubocop, ...)
 gem install bundler
 bundle install
 ```
@@ -125,7 +125,7 @@ brew bundle cleanup --force
 ### Gemfile Structure
 
 - **Gemfile** – Specifies the Ruby version and gem dependencies
-  - Specifies `ruby "3.3.7"` to match the development environment
+  - Specifies `ruby "3.3.13"` to match the development environment
   - Includes gems used as command-line tools and utilities
   - Comments indicate the purpose and usage of each gem
 
